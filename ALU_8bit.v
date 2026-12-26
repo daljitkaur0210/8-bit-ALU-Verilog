@@ -108,7 +108,7 @@ begin
       1'b0:result=alu;
       1'b1:result=lu;
     endcase
-    zero=~result;
+    zero=~|result;
    sign = (sel == 4'b0010 || sel == 4'b0011) ? result[15] : result[7];
 end  
 endmodule
