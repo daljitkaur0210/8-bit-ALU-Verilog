@@ -25,20 +25,20 @@ begin
       begin
         {carry,alu[7:0]}=a+b;//addition
         overflow=(a[7]&& b[7]&& ~alu[7])||(~a[7]&& ~b[7]&& alu[7]);
-         sign=alu[7];
+         
         
       end
     3'b001:
       begin
         {carry,alu[7:0]}=a-b;//subtraction
         overflow=(a[7]&& ~b[7]&& ~alu[7])||(~a[7]&& b[7]&& alu[7]);
-         sign=alu[7];
+         
 
       end
       3'b010:
       begin
         alu=a*b;//multiplication
-        sign=alu[15];
+        
       end  
     3'b011:
       begin
@@ -57,25 +57,25 @@ begin
       begin
         alu=a<<1;//left_shift
         carry=a[7]; 
-        sign=alu[15];
+        
       end   
     3'b101:
       begin
         alu=a>>1;//right_shift
         carry=a[0];
-        sign=alu[7];
+        
       end
     3'b110:
         begin
           {carry, alu[7:0]}=a+8'd1;//increment
           overflow=(~a[7]&& alu[7]);
-         sign=alu[7];
+         
         end
     3'b111:
       begin
        {carry, alu[7:0]}=a-8'd1;//decrement
        overflow=(a[7]&& ~alu[7]);
-       sign=alu[7];
+       
       end 
     default:
      alu=16'b0;  
@@ -99,7 +99,7 @@ begin
     3'b111:lu=~(a);//bitwise_complement_of_a
     default:lu=16'b0;
   endcase
-    sign=lu[7];
+    
 end    
 end
 always@(*)
@@ -108,7 +108,8 @@ begin
       1'b0:result=alu;
       1'b1:result=lu;
     endcase
-    zero=~|result;
+    zero=~result;
+   sign = (sel == 4'b0010 || sel == 4'b0011) ? result[15] : result[7];
 end  
 endmodule
 
